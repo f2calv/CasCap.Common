@@ -4,6 +4,8 @@ ASP.NET Core hosting defaults for feature-gated controllers, Serilog logging, an
 
 ## Installation
 
+Upgrading from 5.2? Read the [5.3 migration guide](https://github.com/f2calv/CasCap.Common/blob/main/docs/migrating-to-5.3.md); this minor release includes breaking public API changes.
+
 ```bash
 dotnet add package CasCap.Common.Hosting.AspNetCore
 ```
@@ -66,6 +68,8 @@ flowchart TD
 ```
 
 ## Serilog
+
+Import `CasCap.Common.Extensions` for the library-owned Serilog extensions; they remain in this package.
 
 `SerilogExtensions.GetBootstrapLogger()` provides early startup logging. Call
 `builder.InitializeSerilog()` to configure the host pipeline, then initialize OpenTelemetry if

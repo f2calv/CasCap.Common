@@ -6,6 +6,8 @@ Contracts and Blazor packages, never Runtime, EF Core, SQL/Redis clients or serv
 
 ## Installation
 
+Upgrading from 5.2? Read the [5.3 migration guide](https://github.com/f2calv/CasCap.Common/blob/main/docs/migrating-to-5.3.md); this minor release includes breaking public API changes.
+
 ```bash
 dotnet add package CasCap.Common.Configuration.Blazor
 ```
@@ -16,6 +18,8 @@ Register [`RuntimeConfigurationClient<T>`](Services/RuntimeConfigurationClient{T
 in the existing browser DI container. Reuse its same-origin authenticated `HttpClient`:
 
 ```csharp
+using CasCap.Common.Services;
+
 builder.Services.AddScoped<RuntimeConfigurationClient<BrowserControls>>();
 ```
 
@@ -31,8 +35,8 @@ Mount [`RuntimeConfigurationEditor<T>`](Components/RuntimeConfigurationEditor.ra
 inside an existing interactive page, with typed fields rather than a key/string-value catalogue:
 
 ```razor
-@using CasCap.Common.Configuration.Blazor.Components
-@using CasCap.Common.Configuration.Management.Contracts.Models
+@using CasCap.Common.Components
+@using CasCap.Common.Models
 
 <RuntimeConfigurationEditor T="BrowserControls" Destination="_destination">
     <Fields Context="value">

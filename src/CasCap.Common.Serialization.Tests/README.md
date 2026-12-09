@@ -22,8 +22,8 @@ Counts are declared methods and expanded data rows per target framework, not exe
 | --- | --- | --- | --- |
 | `JsonConverterTests` | 10 | 15 | `Array2DConverter`, `MicrosecondEpochConverter`, `MillisecondEpochConverter`, `ParseEnumConverter<TEnum>`, `RawJsonStringConverter`, `StringToIntConverter` |
 | `JsonTests` | 1 | 1 | `ToJson`/`FromJson` round-trips & error handling |
-| `MessagePackTests` | 1 | 1 | `ToMessagePack`/`FromMessagePack` round-trips |
-| **Total** | **12** | **17** | |
+| `MessagePackTests` | 2 | 2 | `ToMessagePack`/`FromMessagePack` round-trips, including an offset memory slice |
+| **Total** | **13** | **18** | |
 
 ### Trait Categories
 
@@ -41,8 +41,8 @@ No declared or conditional skips.
 
 ```text
 Tests/
-├── JsonConverterTests.cs
-├── JsonTests.cs
-├── MessagePackTests.cs
-└── TestBase.cs
+└── Unit/
+    ├── JsonConverterTests.cs
+    ├── JsonTests.cs
+    └── MessagePackTests.cs
 ```

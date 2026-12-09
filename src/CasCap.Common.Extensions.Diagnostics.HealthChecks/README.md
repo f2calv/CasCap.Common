@@ -4,6 +4,8 @@ Custom ASP.NET Core health check base classes for monitoring HTTP endpoint avail
 
 ## Installation
 
+Upgrading from 5.2? Read the [5.3 migration guide](https://github.com/f2calv/CasCap.Common/blob/main/docs/migrating-to-5.3.md); this minor release includes breaking public API changes.
+
 ```bash
 dotnet add package CasCap.Common.Extensions.Diagnostics.HealthChecks
 ```
@@ -19,8 +21,8 @@ registers an HTTP client and exposes the check through the standard health endpo
 ```csharp
 using System.Collections.Generic;
 using System.Net.Http;
-using CasCap.Common.Diagnostics.HealthChecks;
-using CasCap.Common.Diagnostics.HealthChecks.Abstractions;
+using CasCap.Common.Abstractions;
+using CasCap.Common.HealthChecks;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;

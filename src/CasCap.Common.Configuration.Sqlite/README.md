@@ -5,6 +5,8 @@ revision audit and expected-revision publication.
 
 ## Installation
 
+Upgrading from 5.2? Read the [5.3 migration guide](https://github.com/f2calv/CasCap.Common/blob/main/docs/migrating-to-5.3.md); this minor release includes breaking public API changes.
+
 ```bash
 dotnet add package CasCap.Common.Configuration.Sqlite
 ```
@@ -26,8 +28,8 @@ APIs are deferred.
 ## Configuration Examples
 
 ```csharp
-using CasCap.Common.Configuration.Runtime.Models;
-using CasCap.Common.Configuration.Sqlite.Extensions;
+using CasCap.Common.Models;
+using CasCap.Common.Extensions;
 
 services.AddSqliteRuntimeConfiguration(
     new RuntimeConfigurationOptions

@@ -4,6 +4,8 @@ Static logging abstraction via `ApplicationLogging`, providing a globally access
 
 ## Installation
 
+Upgrading from 5.2? Read the [5.3 migration guide](https://github.com/f2calv/CasCap.Common/blob/main/docs/migrating-to-5.3.md); this minor release includes breaking public API changes.
+
 ```bash
 dotnet add package CasCap.Common.Logging
 ```
@@ -15,6 +17,8 @@ dotnet add package CasCap.Common.Logging
 Connect the application's logging factory before calling helpers that create static loggers:
 
 ```csharp
+using CasCap.Common.Extensions;
+using CasCap.Common.Logging;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;

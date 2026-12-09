@@ -6,6 +6,8 @@ Contracts, not a PostgreSQL/SQLite provider or Redis.
 
 ## Installation
 
+Upgrading from 5.2? Read the [5.3 migration guide](https://github.com/f2calv/CasCap.Common/blob/main/docs/migrating-to-5.3.md); this minor release includes breaking public API changes.
+
 ```bash
 dotnet add package CasCap.Common.Configuration.Management
 ```
@@ -13,10 +15,10 @@ dotnet add package CasCap.Common.Configuration.Management
 ## Configuration Examples
 
 After registering the existing runtime authority and host authentication, opt in with
-[`AddRuntimeConfigurationManagement<T>`](https://github.com/f2calv/CasCap.Common/blob/main/src/CasCap.Common.Configuration.Management/Extensions/ServiceCollectionExtensions.cs):
+[`AddRuntimeConfigurationManagement<T>`](https://github.com/f2calv/CasCap.Common/blob/main/src/CasCap.Common.Configuration.Management/Extensions/ManagementServiceCollectionExtensions.cs):
 
 ```csharp
-using CasCap.Common.Configuration.Management.Extensions;
+using CasCap.Common.Extensions;
 
 builder.Services.AddRuntimeConfigurationManagement<BrowserControls>();
 ```

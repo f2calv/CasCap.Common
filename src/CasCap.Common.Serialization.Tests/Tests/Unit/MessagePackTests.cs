@@ -1,7 +1,7 @@
 namespace CasCap.Common.Serialization.Tests;
 
 /// <summary>Tests for MessagePack serialization extension methods.</summary>
-public class MessagePackTests(ITestOutputHelper testOutputHelper) : TestBase(testOutputHelper)
+public class MessagePackTests
 {
     /// <summary>Verifies MessagePack serialization and deserialization of objects via extension methods.</summary>
     [Fact]
@@ -19,6 +19,18 @@ public class MessagePackTests(ITestOutputHelper testOutputHelper) : TestBase(tes
         Assert.Equal(obj, obj2);
         Assert.ThrowsAny<Exception>(() => new MyTestClass5().ToMessagePack());
         Assert.ThrowsAny<Exception>(() => Array.Empty<byte>().FromMessagePack<MyTestClass4>());
+    }
+
+    [Fact]
+    public void FromMessagePack_SlicedMemory()
+    {
+        var expected = new MyTestClass4();
+        var payload = expected.ToMessagePack();
+        var padded = new byte[payload.Length + 2];
+        payload.CopyTo(padded, 1);
+        ReadOnlyMemory<byte> slice = padded.AsMemory(1, payload.Length);
+
+        Assert.Equal(expected, slice.FromMessagePack<MyTestClass4>());
     }
 
     /// <summary>A test model used to verify MessagePack serialization round-trips.</summary>

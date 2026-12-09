@@ -5,6 +5,8 @@ authoritative store. This bounded cache-aside adapter is not a durable Redis pro
 
 ## Installation
 
+Upgrading from 5.2? Read the [5.3 migration guide](https://github.com/f2calv/CasCap.Common/blob/main/docs/migrating-to-5.3.md); this minor release includes breaking public API changes.
+
 ```bash
 dotnet add package CasCap.Common.Configuration.Redis
 ```
@@ -12,14 +14,13 @@ dotnet add package CasCap.Common.Configuration.Redis
 ## Usage
 
 First register a durable provider and the existing shared CasCap cache. Then opt in through
-[`AddRuntimeConfigurationCache<T, TStore>`](Extensions/ServiceCollectionExtensions.cs):
+[`AddRuntimeConfigurationCache<T, TStore>`](https://github.com/f2calv/CasCap.Common/blob/main/src/CasCap.Common.Configuration.Redis/Extensions/RedisServiceCollectionExtensions.cs):
 
 ```csharp
-using CasCap.Common.Configuration.PostgreSql.Extensions;
-using CasCap.Common.Configuration.PostgreSql.Services;
-using CasCap.Common.Configuration.Redis.Extensions;
-using CasCap.Common.Configuration.Redis.Models;
-using CasCap.Common.Configuration.Runtime.Models;
+using CasCap.Common.Services;
+using CasCap.Common.Models;
+using CasCap.Common.Models;
+using CasCap.Common.Extensions;
 
 builder.Services.AddPostgresRuntimeConfiguration(
     new RuntimeConfigurationOptions

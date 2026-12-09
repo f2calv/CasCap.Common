@@ -4,6 +4,8 @@ Multi-tier distributed caching library implementing the cache-aside pattern with
 
 ## Installation
 
+Upgrading from 5.2? Read the [5.3 migration guide](https://github.com/f2calv/CasCap.Common/blob/main/docs/migrating-to-5.3.md); this minor release includes breaking public API changes.
+
 ```bash
 dotnet add package CasCap.Common.Caching
 ```
@@ -16,6 +18,7 @@ For local memory caching, disable the remote tier explicitly:
 
 ```csharp
 using System;
+using CasCap.Common.Extensions;
 using CasCap.Common.Models;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;

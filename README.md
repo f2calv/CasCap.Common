@@ -63,6 +63,13 @@ All packages target .NET 10 and 11. The seven runtime-configuration packages do 
 .NET Standard 2.0; the other libraries retain it except `Hosting.AspNetCore`, `Services` and `Testing`.
 Individual APIs can have framework-specific availability; see the relevant package documentation.
 
+### Migrating to 5.3.0
+
+The planned 5.3.0 release intentionally uses a minor version **despite breaking public API changes**.
+It is not a drop-in update from 5.2.1: update imports and explicit registration-class references,
+align all consumed packages, and recompile. See the [5.3 migration guide](docs/migrating-to-5.3.md)
+for dependency changes and compatibility checks. Until publication, these changes require this branch.
+
 ## Dependency Graph
 
 Arrows point from a core library to its direct project dependencies. Node labels omit the common
