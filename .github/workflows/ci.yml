@@ -61,7 +61,7 @@ jobs:
       packages: write #push to nuget.pkg.github.com
     services:
       postgres-tests:
-        image: postgres:18-alpine
+        image: postgres:19-alpine
         env:
           POSTGRES_USER: configuration_tests
           POSTGRES_PASSWORD: local_test_password

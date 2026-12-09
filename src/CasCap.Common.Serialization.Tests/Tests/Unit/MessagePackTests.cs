@@ -21,6 +21,18 @@ public class MessagePackTests
         Assert.ThrowsAny<Exception>(() => Array.Empty<byte>().FromMessagePack<MyTestClass4>());
     }
 
+    [Fact]
+    public void FromMessagePack_SlicedMemory()
+    {
+        var expected = new MyTestClass4();
+        var payload = expected.ToMessagePack();
+        var padded = new byte[payload.Length + 2];
+        payload.CopyTo(padded, 1);
+        ReadOnlyMemory<byte> slice = padded.AsMemory(1, payload.Length);
+
+        Assert.Equal(expected, slice.FromMessagePack<MyTestClass4>());
+    }
+
     /// <summary>A test model used to verify MessagePack serialization round-trips.</summary>
     [MessagePackObject(true)]
     public class MyTestClass4

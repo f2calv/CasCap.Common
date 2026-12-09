@@ -24,5 +24,5 @@ public static class MessagePackExtensions
     /// <see cref="ReadOnlyMemory{T}"/> slice and want to avoid an intermediate <see cref="byte"/> array copy.
     /// </remarks>
     public static T FromMessagePack<T>(this ReadOnlyMemory<byte> bytes)
-        => MessagePackSerializer.Deserialize<T>(bytes);
+        => MessagePackSerializer.Deserialize<T>(bytes.Span);
 }
